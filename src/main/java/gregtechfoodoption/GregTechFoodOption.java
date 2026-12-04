@@ -73,10 +73,7 @@ public class GregTechFoodOption {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         FarmerModeRegistry.registerDefaultModes();
-        try {
-            proxy.onLoad();
-        } catch (Exception e) {
-        }
+        proxy.onLoad();
         if (Loader.isModLoaded(Mods.Names.THE_ONE_PROBE)) {
             GTFOTOPCompatibility.registerCompatibility();
         }

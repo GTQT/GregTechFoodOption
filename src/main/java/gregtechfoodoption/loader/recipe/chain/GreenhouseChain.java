@@ -21,7 +21,9 @@ import java.util.Map;
 
 import static gregtech.api.recipes.RecipeMaps.BREWING_RECIPES;
 import static gregtech.api.recipes.RecipeMaps.COMPRESSOR_RECIPES;
-import static gregtech.api.unification.material.Materials.*;
+import static gregtech.api.unification.material.Materials.Biomass;
+import static gregtech.api.unification.material.Materials.Steel;
+import static gregtech.api.unification.material.Materials.Water;
 import static gregtech.common.items.MetaItems.PLANT_BALL;
 import static gregtech.loaders.recipe.WoodRecipeLoader.registerTree;
 import static gregtechfoodoption.loader.recipe.GTFORecipeMaps.GREENHOUSE_RECIPES;
@@ -75,34 +77,28 @@ public class GreenhouseChain {
     }
 
     public static void initForestry() {
-        // 确保林业树数据已生成
         ForestryTreeHandler.generateForestryTrees();
 
-        // 为每个林业树注册配方
         for (Map.Entry<ItemStack, List<ItemStack>> entry : ForestryTreeHandler.products.entrySet()) {
             ItemStack sapling = entry.getKey();
             List<ItemStack> products = entry.getValue();
 
             if (products.size() >= 2) {
-                ItemStack log = products.get(0);  // 第一个是原木
-                ItemStack leaves = products.get(1); // 第二个是树叶
+                ItemStack log = products.get(0);
+                ItemStack leaves = products.get(1);
 
-                // 获取果实（从第三个开始）
                 List<ItemStack> fruits = new ArrayList<>();
-                if (products.size() > 2) {
-                    for (int i = 2; i < products.size(); i++) {
-                        ItemStack fruit = products.get(i);
-                        if (!fruit.isEmpty()) {
-                            fruits.add(fruit);
-                            COMPRESSOR_RECIPES.recipeBuilder().duration(300).EUt(2).inputs(GTUtility.copy(8, fruit))
-                                    .output(PLANT_BALL).buildAndRegister();
-                            BREWING_RECIPES.recipeBuilder().duration(160).EUt(3).inputs(fruit)
-                                    .fluidInputs(Water.getFluid(20)).fluidOutputs(Biomass.getFluid(20)).buildAndRegister();
-                        }
+                for (int i = 2; i < products.size(); i++) {
+                    ItemStack fruit = products.get(i);
+                    if (!fruit.isEmpty()) {
+                        fruits.add(fruit);
+                        COMPRESSOR_RECIPES.recipeBuilder().duration(300).EUt(2).inputs(GTUtility.copy(8, fruit))
+                                .output(PLANT_BALL).buildAndRegister();
+                        BREWING_RECIPES.recipeBuilder().duration(160).EUt(3).inputs(fruit)
+                                .fluidInputs(Water.getFluid(20)).fluidOutputs(Biomass.getFluid(20)).buildAndRegister();
                     }
                 }
 
-                // 注册林业树配方
                 if (!log.isEmpty() && !leaves.isEmpty()) {
                     registerForestryTreeRecipes(sapling, log, leaves, fruits);
                 }
@@ -111,34 +107,28 @@ public class GreenhouseChain {
     }
 
     public static void initBinnie() {
-        // 确保林业树数据已生成
         BinnieTreeHandler.generateBinnieTrees();
 
-        // 为每个林业树注册配方
         for (Map.Entry<ItemStack, List<ItemStack>> entry : BinnieTreeHandler.products.entrySet()) {
             ItemStack sapling = entry.getKey();
             List<ItemStack> products = entry.getValue();
 
             if (products.size() >= 2) {
-                ItemStack log = products.get(0);  // 第一个是原木
-                ItemStack leaves = products.get(1); // 第二个是树叶
+                ItemStack log = products.get(0);
+                ItemStack leaves = products.get(1);
 
-                // 获取果实（从第三个开始）
                 List<ItemStack> fruits = new ArrayList<>();
-                if (products.size() > 2) {
-                    for (int i = 2; i < products.size(); i++) {
-                        ItemStack fruit = products.get(i);
-                        if (!fruit.isEmpty()) {
-                            fruits.add(fruit);
-                            COMPRESSOR_RECIPES.recipeBuilder().duration(300).EUt(2).inputs(GTUtility.copy(8, fruit))
-                                    .output(PLANT_BALL).buildAndRegister();
-                            BREWING_RECIPES.recipeBuilder().duration(160).EUt(3).inputs(fruit)
-                                    .fluidInputs(Water.getFluid(20)).fluidOutputs(Biomass.getFluid(20)).buildAndRegister();
-                        }
+                for (int i = 2; i < products.size(); i++) {
+                    ItemStack fruit = products.get(i);
+                    if (!fruit.isEmpty()) {
+                        fruits.add(fruit);
+                        COMPRESSOR_RECIPES.recipeBuilder().duration(300).EUt(2).inputs(GTUtility.copy(8, fruit))
+                                .output(PLANT_BALL).buildAndRegister();
+                        BREWING_RECIPES.recipeBuilder().duration(160).EUt(3).inputs(fruit)
+                                .fluidInputs(Water.getFluid(20)).fluidOutputs(Biomass.getFluid(20)).buildAndRegister();
                     }
                 }
 
-                // 注册林业树配方
                 if (!log.isEmpty() && !leaves.isEmpty()) {
                     registerForestryTreeRecipes(sapling, log, leaves, fruits);
                 }
@@ -248,9 +238,8 @@ public class GreenhouseChain {
                 .outputs(GTUtility.copy(6, log), sapling)
                 .chancedOutput(sapling, 2000, 1000);
 
-        // 如果有果实，添加果实输出
         if (!fruits.isEmpty()) {
-            builder1.outputs(fruits.get(0).copy()); // 只添加第一个果实
+            builder1.outputs(fruits.get(0).copy());
             registerTree(sapling, log, leaves, fruits.get(0).copy());
         } else {
             registerTree(sapling, log, leaves, null);
@@ -266,7 +255,6 @@ public class GreenhouseChain {
                 .chancedOutput(sapling, 1000, 1000)
                 .outputs(GTUtility.copy(20, leaves));
 
-        // 如果有果实，添加果实输出
         if (!fruits.isEmpty()) {
             builder2.outputs(fruits.get(0).copy());
         }
